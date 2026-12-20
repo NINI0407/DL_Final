@@ -1,0 +1,61 @@
+scheme = 'drug'
+  train   167,905 rows (69.4%)   cell lines  969   drugs  206
+  val      35,238 rows (14.6%)   cell lines  968   drugs   44
+  test     38,892 rows (16.1%)   cell lines  969   drugs   45
+  cell lines shared between train and test: 969
+  drugs shared between train and test: 0
+  test rows hitting the UNK index:
+DRUG_ID    38892
+  train LN_IC50: mean 2.764  sd 2.852  (sd = the mean-only baseline RMSE)
+C:\Users\cinni\OneDrive\桌面\深度學習介紹\期末專題\src\train.py:37: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  tensor_ds = TensorDataset(torch.from_numpy(X), torch.from_numpy(y))
+
+DrugResponseNet
+  COSMIC_ID                970 values -> dim 32
+  DRUG_ID                  207 values -> dim 32
+  TCGA_DESC                 34 values -> dim 12
+  tissue_1                  21 values -> dim 9
+  tissue_2                  56 values -> dim 15
+  Site                      31 values -> dim 11
+  Histology                 31 values -> dim 11
+  TARGET_PATHWAY            24 values -> dim 9
+  MSI                        4 values -> dim 4
+  Screen_Medium              4 values -> dim 4
+  Growth_Properties          5 values -> dim 4
+  concatenated input dim: 143
+  trainable parameters  : 119,028
+  device                : cpu
+
+  epoch   1  train 2.3162  val 3.2359  lr 1.0e-03  <- best
+  epoch   2  train 1.5108  val 3.1953  lr 1.0e-03  <- best
+  epoch   3  train 1.3870  val 3.0310  lr 1.0e-03  <- best
+  epoch   4  train 1.3294  val 2.9456  lr 1.0e-03  <- best
+  epoch   5  train 1.2931  val 2.8696  lr 1.0e-03  <- best
+  epoch   6  train 1.2717  val 2.8141  lr 1.0e-03  <- best
+  epoch   7  train 1.2523  val 2.7662  lr 1.0e-03  <- best
+  epoch   8  train 1.2369  val 2.7325  lr 1.0e-03  <- best
+  epoch   9  train 1.2254  val 2.7298  lr 1.0e-03  <- best
+  epoch  10  train 1.2133  val 2.6889  lr 1.0e-03  <- best
+  epoch  11  train 1.2016  val 2.6510  lr 1.0e-03  <- best
+  epoch  13  train 1.1746  val 2.6460  lr 1.0e-03  <- best
+  epoch  14  train 1.1655  val 2.6008  lr 1.0e-03  <- best
+  epoch  15  train 1.1537  val 2.6072  lr 1.0e-03
+  epoch  16  train 1.1413  val 2.5767  lr 1.0e-03  <- best
+  epoch  17  train 1.1329  val 2.5754  lr 1.0e-03  <- best
+  epoch  20  train 1.1110  val 2.5887  lr 1.0e-03
+  epoch  22  train 1.0970  val 2.5598  lr 1.0e-03  <- best
+  epoch  23  train 1.0837  val 2.5518  lr 1.0e-03  <- best
+  epoch  24  train 1.0806  val 2.5485  lr 1.0e-03  <- best
+  epoch  25  train 1.0689  val 2.5657  lr 1.0e-03
+  epoch  30  train 1.0403  val 2.5563  lr 1.0e-03
+  epoch  35  train 1.0086  val 2.6165  lr 5.0e-04
+
+  early stop: no improvement for 12 epochs
+
+  trained 36 epochs in 338s (9.4s/epoch), best val RMSE 2.5485
+
+--- test-set results, scheme = drug ---
+                 RMSE     MAE      R2  Pearson  Spearman  fit_sec
+Embedding MLP  2.5558  2.1391 -0.1508    0.419    0.3955    338.2
+
+saved model, history and predictions to C:\Users\cinni\OneDrive\桌面\深度學習介紹\期末專題\outputs

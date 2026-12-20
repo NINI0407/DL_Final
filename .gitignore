@@ -1,0 +1,16 @@
+# Dataset: ~70 MB, download it from Kaggle instead (see README)
+archive/
+*.zip
+
+# Model checkpoints and generated tables
+outputs/*.pt
+outputs/*.csv
+
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+.DS_Store
+Thumbs.db

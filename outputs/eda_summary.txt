@@ -1,0 +1,51 @@
+GDSC dataset - EDA summary
+============================================================
+rows                : 242,035
+columns             : 21
+cell lines          : 969
+drugs (DRUG_ID)     : 295
+drugs (DRUG_NAME)   : 286
+target pathways     : 24
+cancer types        : 32
+
+LN_IC50
+------------------------------------------------------------
+count    242035.000000
+mean          2.817111
+std           2.762191
+min          -8.747724
+25%           1.508054
+50%           3.236744
+75%           4.700111
+max          13.820189
+
+mean-only baseline RMSE = SD = 2.7622
+
+missing values (% of rows)
+------------------------------------------------------------
+cancer_type_tcga     21.26
+TARGET               11.22
+MSI                   5.10
+Growth_Properties     3.87
+tissue_2              3.87
+tissue_1              3.87
+Screen_Medium         3.87
+Gene_Expression       3.87
+CNA                   3.87
+Methylation           3.87
+TCGA_DESC             0.44
+
+cardinality of candidate categorical features
+------------------------------------------------------------
+COSMIC_ID                 969
+DRUG_ID                   295
+TCGA_DESC                  32
+tissue_1                   19
+tissue_2                   54
+Site                       30
+Histology                  30
+TARGET_PATHWAY             24
+TARGET                    185
+MSI                         2
+Screen_Medium               2
+Growth_Properties           3
